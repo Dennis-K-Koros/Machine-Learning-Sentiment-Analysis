@@ -9,3 +9,20 @@ __pycache__/
 
 # ignore all files in any directory named  checkpoints
 checkpoints/
+# ignore local Python environments
+.venv/
+venv/
+*.pyc
+
+# Model weights are large (BERTweet is ~515 MB; GitHub's limit is 100 MB):
+# share them via Drive, not Git. Small result files (metrics.json,
+# benchmark.json, training_log.json, test_predictions.csv) are still committed.
+checkpoint/
+*.safetensors
+*.pt
+
+# OS files
+.DS_Store
+
+# Model weights from the Apple M5 re-runs (CNN + BERTweet)
+checkpoints_m5/

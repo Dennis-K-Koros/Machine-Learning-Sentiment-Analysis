@@ -166,7 +166,7 @@ def make_text_dataloader(
 if __name__ == "__main__":
     set_seed(42)
     # Pass parquet_dir="dataset/sentiment" (or set to None to load straight from Hugging Face)
-    data_splits = load_tweet_eval_sentiment(parquet_dir="Machine-learning-Sentiment-Analysis/dataset/sentiment")
+    data_splits = load_tweet_eval_sentiment(parquet_dir="dataset/sentiment")
     stats_df = compute_dataset_stats(data_splits)
     print(stats_df.to_string(index=False))
 
