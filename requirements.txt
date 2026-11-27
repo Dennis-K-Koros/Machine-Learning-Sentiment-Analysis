@@ -8,6 +8,7 @@ contourpy==1.4.0
 cycler==0.12.1
 datasets==5.2.0
 dill==0.4.1
+emoji==2.16.0
 filelock==4.2.12
 fonttools==4.68.0
 fsspec==2026.9.0

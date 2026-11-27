@@ -1,0 +1,8 @@
+,"CNN tuned, F1-selected (5 seeds)","CNN tuned, F1-selected (5-seed ensemble)","CNN tuned, recall-selected (5 seeds)","CNN default HP, F1-selected (5 seeds)","CNN default HP, recall-selected (5 seeds)","BERTweet default HP, F1-selected (5 seeds)","BERTweet default HP, F1-selected (5-seed ensemble)","BERTweet default HP, recall-selected (5 seeds)"
+accuracy,0.616 ± 0.010,0.628,0.598 ± 0.011,0.626 ± 0.010,0.615 ± 0.014,0.706 ± 0.004,0.709,0.706 ± 0.004
+macro_recall,0.625 ± 0.007,0.636,0.625 ± 0.009,0.644 ± 0.005,0.645 ± 0.003,0.740 ± 0.002,0.743,0.742 ± 0.004
+macro_f1,0.613 ± 0.007,0.625,0.598 ± 0.011,0.625 ± 0.008,0.614 ± 0.012,0.709 ± 0.004,0.712,0.709 ± 0.005
+f1_negative,0.623 ± 0.015,0.635,0.636 ± 0.006,0.658 ± 0.008,0.662 ± 0.002,0.754 ± 0.002,0.756,0.754 ± 0.002
+f1_neutral,0.617 ± 0.027,0.63,0.561 ± 0.032,0.609 ± 0.020,0.574 ± 0.038,0.655 ± 0.009,0.659,0.655 ± 0.008
+f1_positive,0.599 ± 0.007,0.611,0.596 ± 0.006,0.607 ± 0.006,0.606 ± 0.003,0.717 ± 0.004,0.721,0.719 ± 0.004
+f1_pos_neg_avg,0.611 ± 0.010,0.623,0.616 ± 0.002,0.632 ± 0.006,0.634 ± 0.002,0.736 ± 0.002,0.739,0.737 ± 0.003

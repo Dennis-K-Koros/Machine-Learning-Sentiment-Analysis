@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.10",
+  "cpu": "Apple M5",
+  "torch": "2.15.0",
+  "transformers": "5.24.0",
+  "datasets": "5.2.0",
+  "device_used": "mps",
+  "gpu_type": "Apple silicon (integrated in the main chip)",
+  "gpu_name": "Apple M5 GPU",
+  "gpu_cores": 10,
+  "gpu_memory_gb": 24.0,
+  "gpu_memory_type": "unified memory (shared with the CPU)",
+  "gpu_framework": "Metal 4 (PyTorch MPS backend)"
+}

@@ -34,26 +34,34 @@ def measure_batch_latency(
     Returns mean latency per batch (ms), per-sample latency (ms), and throughput (tweets/sec).
     """
     use_cuda = device.startswith("cuda") and torch.cuda.is_available()
+    # Apple-silicon GPUs ("mps") also run work in the background, so we must
+    # wait for them too before reading the clock. (Peak memory is only
+    # recorded on CUDA; PyTorch has no peak-memory counter for MPS.)
+    use_mps = device.startswith("mps") and torch.backends.mps.is_available()
+
+    def wait_for_gpu():
+        if use_cuda:
+            torch.cuda.synchronize()
+        elif use_mps:
+            torch.mps.synchronize()
 
     with torch.inference_mode():
         # Warm-up phase
         for _ in range(warmup_iters):
             _ = forward_fn(sample_batch)
+        wait_for_gpu()
         if use_cuda:
-            torch.cuda.synchronize()
             torch.cuda.reset_peak_memory_stats()
 
         # Timed phase
         latencies_ms = []
         for _ in range(timed_iters):
-            if use_cuda:
-                torch.cuda.synchronize()
+            wait_for_gpu()
             start = time.perf_counter()
 
             _ = forward_fn(sample_batch)
 
-            if use_cuda:
-                torch.cuda.synchronize()
+            wait_for_gpu()
             end = time.perf_counter()
             latencies_ms.append((end - start) * 1000.0)
 
