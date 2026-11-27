@@ -174,3 +174,9 @@ if __name__ == "__main__":
     sample_texts, sample_labels = next(iter(train_loader))
     print(f"\nSample batch size: {len(sample_texts)} | Labels shape: {sample_labels.shape}")
     print(f"Example tweet: {sample_texts[0]} -> label={sample_labels[0].item()} ({LABEL_NAMES[sample_labels[0].item()]})")
+
+    expected_names = [LABEL_NAMES[i] for i in sorted(LABEL_NAMES)]
+    print("Label names:", expected_names)  # expect ['negative', 'neutral', 'positive']
+    train_df = data_splits["train"]
+    for lab in (0, 1, 2):
+        print(lab, train_df[train_df.label == lab]["text"].head(2).tolist())

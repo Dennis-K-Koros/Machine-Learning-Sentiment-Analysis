@@ -1,0 +1,11 @@
+# ignore all files in any directory named  glove_cache
+glove_cache/
+
+# ignore all files in any directory named  .ipynb_checkpoints
+.ipynb_checkpoints/
+
+# ignore all files in any directory named  __pycache__
+__pycache__/
+
+# ignore all files in any directory named  checkpoints
+checkpoints/
