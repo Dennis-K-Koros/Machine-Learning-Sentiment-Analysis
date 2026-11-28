@@ -1,0 +1,78 @@
+{
+  "run_name": "cnn_tuned_f1sel_s104",
+  "config_name": "tuned",
+  "select": "macro_f1",
+  "seed": 104,
+  "config": {
+    "freeze_emb": false,
+    "n_filters": 200,
+    "kernel_sizes": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "dropout": 0.3,
+    "emb_dropout": 0.0,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 64
+  },
+  "max_epochs": 15,
+  "patience": 5,
+  "use_class_weights": true,
+  "best_val_macro_recall": 0.6751851641092147,
+  "best_val_macro_f1": 0.6689010522623938,
+  "best_epoch": 0,
+  "epochs_run": 6,
+  "train_time_sec": 48.91279849992134,
+  "test_eval_time_sec": 0.6315963331144303,
+  "sec_per_epoch": 8.152133083320223,
+  "device": "mps",
+  "torch_version": "2.15.0",
+  "n_train": 45615,
+  "n_val": 2000,
+  "n_test": 12284,
+  "max_len": 40,
+  "vocab_size": 19601,
+  "checkpoint": "checkpoints_m5/cnn_tuned_f1sel_s104.pt",
+  "smoke": false,
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": 0.7905173675279326,
+      "val_macro_recall": 0.6751851641092147,
+      "val_macro_f1": 0.6689010522623938
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.6743544842072332,
+      "val_macro_recall": 0.6864986864986865,
+      "val_macro_f1": 0.6448908360538997
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6156880564887207,
+      "val_macro_recall": 0.6985819501642286,
+      "val_macro_f1": 0.6465386056971515
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5555392601374248,
+      "val_macro_recall": 0.693658427835643,
+      "val_macro_f1": 0.6601391069052811
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.49213390052677913,
+      "val_macro_recall": 0.6899614684424811,
+      "val_macro_f1": 0.6673750065117705
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.4214979904531374,
+      "val_macro_recall": 0.6886483769395162,
+      "val_macro_f1": 0.6606236429929185
+    }
+  ]
+}

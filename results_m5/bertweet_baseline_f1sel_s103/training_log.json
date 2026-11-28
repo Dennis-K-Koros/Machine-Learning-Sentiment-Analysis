@@ -1,0 +1,74 @@
+{
+  "model": "vinai/bertweet-base",
+  "run_tag": "bertweet_baseline_f1sel_s103",
+  "selection": "macro_f1",
+  "settings": {
+    "seed": 103,
+    "prefix": "bertweet",
+    "config": "baseline",
+    "parquet_dir": "dataset/sentiment",
+    "results_dir": "results_m5",
+    "checkpoint_dir": "checkpoints_m5",
+    "lr": 2e-05,
+    "epochs": 2,
+    "batch_size": 32,
+    "warmup_ratio": 0.1,
+    "no_class_weights": false,
+    "device": "auto",
+    "fp16": false,
+    "benchmark_only": null,
+    "max_train_samples": null,
+    "max_eval_samples": null
+  },
+  "hardware": {
+    "python": "3.14.10",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "torch": "2.15.0",
+    "transformers": "5.24.0",
+    "device": "mps",
+    "gpu_name": "Apple silicon GPU (arm)"
+  },
+  "train_size": 45615,
+  "class_weights": [
+    2.1437,
+    0.7355,
+    0.8519
+  ],
+  "best_epoch": 2,
+  "best_val_macro_recall": 0.750865,
+  "best_val_macro_f1": 0.725951,
+  "train_time_sec": 1083.1,
+  "pure_train_time_sec": 1069.9,
+  "validation_time_sec": 12.4,
+  "test_eval_time_sec": 31.9,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.673,
+      "train_seconds": 535.0,
+      "val_seconds": 6.2,
+      "val_loss": 0.6166,
+      "val_accuracy": 0.7285,
+      "val_macro_f1": 0.7168,
+      "val_macro_recall": 0.7518,
+      "val_macro_precision": 0.7071,
+      "val_f1_negative": 0.6781,
+      "val_f1_neutral": 0.6658,
+      "val_f1_positive": 0.8065
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4734,
+      "train_seconds": 534.9,
+      "val_seconds": 6.2,
+      "val_loss": 0.6108,
+      "val_accuracy": 0.7385,
+      "val_macro_f1": 0.726,
+      "val_macro_recall": 0.7509,
+      "val_macro_precision": 0.714,
+      "val_f1_negative": 0.6749,
+      "val_f1_neutral": 0.6912,
+      "val_f1_positive": 0.8118
+    }
+  ]
+}
