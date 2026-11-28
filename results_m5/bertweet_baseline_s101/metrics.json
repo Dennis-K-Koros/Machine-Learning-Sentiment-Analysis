@@ -1,0 +1,29 @@
+{
+  "accuracy": 0.7114946271572777,
+  "macro_precision": 0.7106511605073749,
+  "macro_recall": 0.7433981332712051,
+  "macro_f1": 0.7147857508830958,
+  "f1_negative": 0.7560130010834236,
+  "f1_neutral": 0.6656880015658642,
+  "f1_positive": 0.72265625,
+  "confusion_matrix": [
+    [
+      3489,
+      414,
+      69
+    ],
+    [
+      1710,
+      3401,
+      826
+    ],
+    [
+      59,
+      466,
+      1850
+    ]
+  ],
+  "model_name": "bertweet_baseline_s101",
+  "test_eval_time_sec": 32.08633137517609,
+  "train_time_sec": 1107.3211710411124
+}

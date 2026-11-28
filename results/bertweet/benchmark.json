@@ -1,0 +1,17 @@
+{
+  "model_name": "bertweet",
+  "device": "mps",
+  "total_params": 134902275,
+  "trainable_params": 134902275,
+  "checkpoint_size_mb": 514.634,
+  "batch_1_mean_ms": 6.6631,
+  "batch_1_std_ms": 0.2861,
+  "batch_1_per_tweet_ms": 6.6631,
+  "batch_1_tweets_per_sec": 150.08,
+  "batch_1_peak_vram_mb": null,
+  "batch_32_mean_ms": 86.8427,
+  "batch_32_std_ms": 1.9653,
+  "batch_32_per_tweet_ms": 2.7138,
+  "batch_32_tweets_per_sec": 368.48,
+  "batch_32_peak_vram_mb": null
+}

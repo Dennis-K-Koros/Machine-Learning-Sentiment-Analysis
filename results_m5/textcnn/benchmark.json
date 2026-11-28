@@ -1,0 +1,17 @@
+{
+  "model_name": "textcnn",
+  "device": "mps",
+  "total_params": 4483403,
+  "trainable_params": 4483403,
+  "checkpoint_size_mb": 17.107,
+  "batch_1_mean_ms": 0.5538,
+  "batch_1_std_ms": 0.0545,
+  "batch_1_per_tweet_ms": 0.5538,
+  "batch_1_tweets_per_sec": 1805.8,
+  "batch_1_peak_vram_mb": null,
+  "batch_32_mean_ms": 1.632,
+  "batch_32_std_ms": 0.0773,
+  "batch_32_per_tweet_ms": 0.051,
+  "batch_32_tweets_per_sec": 19607.42,
+  "batch_32_peak_vram_mb": null
+}
