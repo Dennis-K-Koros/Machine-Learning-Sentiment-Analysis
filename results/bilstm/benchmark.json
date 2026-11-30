@@ -1,0 +1,17 @@
+{
+  "model_name": "bilstm",
+  "device": "cuda",
+  "total_params": 6436683,
+  "trainable_params": 6436683,
+  "checkpoint_size_mb": 24.558,
+  "batch_1_mean_ms": 1.7939,
+  "batch_1_std_ms": 0.6064,
+  "batch_1_per_tweet_ms": 1.7939,
+  "batch_1_tweets_per_sec": 557.44,
+  "batch_1_peak_vram_mb": 131.35,
+  "batch_32_mean_ms": 4.3915,
+  "batch_32_std_ms": 1.4256,
+  "batch_32_per_tweet_ms": 0.1372,
+  "batch_32_tweets_per_sec": 7286.83,
+  "batch_32_peak_vram_mb": 144.73
+}
