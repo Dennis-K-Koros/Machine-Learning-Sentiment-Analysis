@@ -1,0 +1,5 @@
+model,total_params,trainable_params,checkpoint_size_mb,bs1_latency_ms,bs32_throughput_tps,test_macro_f1_mean
+Uni-LSTM,4221643,4221643,16.107,1.2475,13619.48,0.6204
+Bi-LSTM,6436683,6436683,24.558,1.7939,7286.83,0.6132
+Uni-GRU,4146379,4146379,15.82,1.4816,13217.55,0.6188
+Bi-GRU,4097227,177027,15.634,1.5163,8127.96,0.6296
