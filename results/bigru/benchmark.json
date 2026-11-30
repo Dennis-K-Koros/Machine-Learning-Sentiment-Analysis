@@ -1,0 +1,17 @@
+{
+  "model_name": "bigru",
+  "device": "cuda",
+  "total_params": 4097227,
+  "trainable_params": 177027,
+  "checkpoint_size_mb": 15.634,
+  "batch_1_mean_ms": 1.5163,
+  "batch_1_std_ms": 0.4868,
+  "batch_1_per_tweet_ms": 1.5163,
+  "batch_1_tweets_per_sec": 659.5,
+  "batch_1_peak_vram_mb": 113.1,
+  "batch_32_mean_ms": 3.937,
+  "batch_32_std_ms": 0.9856,
+  "batch_32_per_tweet_ms": 0.123,
+  "batch_32_tweets_per_sec": 8127.96,
+  "batch_32_peak_vram_mb": 116.9
+}
