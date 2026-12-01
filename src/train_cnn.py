@@ -5,7 +5,7 @@ train_cnn.py  -  Re-train Member A's 1D CNN (TextCNN + GloVe-Twitter) from the c
 WHAT THIS SCRIPT IS
 -------------------
 A plain-Python copy of the training protocol in Member A's notebook
-CNN_Pipeline_Done.ipynb (cells 0 and 4-13). It exists so the CNN can be
+CNN_Pipeline.ipynb (cells 0 and 4-13). It exists so the CNN can be
 re-trained on the SAME machine as BERTweet (e.g. an Apple-silicon Mac using
 the "mps" GPU) and the training / inference times of the two models can be
 compared fairly. The logic, defaults, seeds, run names and output files are
@@ -37,7 +37,7 @@ WHAT IT DOES (in the notebook's order)
 
 WHERE THE RESULTS GO (defaults)
 -------------------------------
-results_m5/
+results/apple_m5/
     cnn_<config>_s<seed>/          one folder per run, e.g. cnn_tuned_s100/
         metrics.json               test scores + train_time_sec (eval_utils)
         test_predictions.csv       one row per test tweet       (eval_utils)
@@ -126,7 +126,7 @@ BASELINE_CFG = dict(freeze_emb=True, n_filters=100, kernel_sizes=(2, 3, 4, 5), d
                     emb_dropout=0.0, lr=1e-3, weight_decay=0.0, batch_size=64)
 
 # Cell 9 output: the winner of Member A's random search (trial 2 in
-# results/search_log.csv, highest mean validation macro-recall over seeds 0 and 1).
+# results/colab/cnn_search_log.csv, highest mean validation macro-recall over seeds 0 and 1).
 TUNED_CFG = {'freeze_emb': False, 'n_filters': 200, 'kernel_sizes': (2, 3, 4, 5),
              'dropout': 0.3, 'emb_dropout': 0.0, 'lr': 0.001, 'weight_decay': 0.0001,
              'batch_size': 64}
@@ -326,10 +326,10 @@ def sample_trials(space, n, seed=123, first=None):
 
 def run_search(data, emb_matrix, device, args):
     """Cell 9: each trial is trained with seeds 0 and 1 (recall-selected);
-    the mean validation scores go to <results_dir>/search_log.csv. Finished
+    the mean validation scores go to <results_dir>/cnn_search_log.csv. Finished
     trials are skipped if the script is restarted. Returns the best config."""
     trials = sample_trials(SEARCH_SPACE, N_TRIALS, first=BASELINE_CFG)
-    log_path = os.path.join(args.results_dir, "search_log.csv")
+    log_path = os.path.join(args.results_dir, "cnn_search_log.csv")
     done_ids = set(pd.read_csv(log_path)["trial"]) if os.path.exists(log_path) else set()
 
     for i, cfg in enumerate(trials):
@@ -521,7 +521,7 @@ def benchmark_best_tuned(final_df, cfgs, data, emb_matrix, device, args):
 # ---------------------------------------------------------------------------
 
 def parse_args():
-    p = argparse.ArgumentParser(description="Re-train Member A's TextCNN (CNN_Pipeline_Done.ipynb).")
+    p = argparse.ArgumentParser(description="Re-train Member A's TextCNN (CNN_Pipeline.ipynb).")
     p.add_argument("--parquet_dir", default="dataset/sentiment",
                    help="Folder with the TweetEval Parquet files (same data as Hugging Face). "
                         "Use 'hf' to download from Hugging Face like the notebook.")
@@ -536,7 +536,7 @@ def parse_args():
     p.add_argument("--patience", type=int, default=5,
                    help="Stop after this many epochs without improvement (default 5).")
     p.add_argument("--device", default="auto", help="auto (cuda > mps > cpu), cuda, mps or cpu.")
-    p.add_argument("--results_dir", default="results_m5", help="Where metrics / CSVs go.")
+    p.add_argument("--results_dir", default="results/apple_m5", help="Where metrics / CSVs go.")
     p.add_argument("--checkpoint_dir", default="checkpoints_m5", help="Where .pt weights go.")
     p.add_argument("--only_aggregate", action="store_true",
                    help="Train nothing: rebuild the CSV files (and benchmark) from finished runs.")

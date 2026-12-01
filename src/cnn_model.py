@@ -4,7 +4,7 @@ cnn_model.py
 Everything needed to reload and run the trained 1D CNN on any machine:
 
     from cnn_model import load_textcnn, make_predict_fn, make_batch_fn
-    model, stoi, max_len = load_textcnn("checkpoints/<tag>.pt", "results/textcnn_artifacts.json", device)
+    model, stoi, max_len = load_textcnn("checkpoints/<tag>.pt", "results/apple_m5/textcnn_artifacts.json", device)
     predict_fn = make_predict_fn(model, stoi, max_len, device)     # for run_evaluation(...)
     batch_fn   = make_batch_fn(texts, stoi, max_len)               # for run_benchmark(...)
 

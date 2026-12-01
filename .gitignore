@@ -1,28 +1,32 @@
-# ignore all files in any directory named  glove_cache
-glove_cache/
-
-# ignore all files in any directory named  .ipynb_checkpoints
-.ipynb_checkpoints/
-
-# ignore all files in any directory named  __pycache__
+# ---------------------------------------------------------------------------
+# Python and notebooks
+# ---------------------------------------------------------------------------
 __pycache__/
-
-# ignore all files in any directory named  checkpoints
-checkpoints/
-# ignore local Python environments
+*.pyc
+.ipynb_checkpoints/
 .venv/
 venv/
-*.pyc
 
-# Model weights are large (BERTweet is ~515 MB; GitHub's limit is 100 MB):
-# share them via Drive, not Git. Small result files (metrics.json,
-# benchmark.json, training_log.json, test_predictions.csv) are still committed.
-checkpoint/
-*.safetensors
-*.pt
+# ---------------------------------------------------------------------------
+# Large or machine-specific files
+# ---------------------------------------------------------------------------
+# GloVe-Twitter embeddings are downloaded and cached on first use.
+glove_cache/
 
-# OS files
-.DS_Store
-
-# Model weights from the Apple M5 re-runs (CNN + BERTweet)
+# Model weights (BERTweet alone is ~515 MB; GitHub's file limit is 100 MB).
+# Only the small result files (metrics.json, training_log.json,
+# test_predictions.csv, benchmark.json) are committed.
+checkpoints/
 checkpoints_m5/
+checkpoint/
+*.pt
+*.safetensors
+
+# Scratch output and logs from local runs
+outputs/
+*.log
+
+# ---------------------------------------------------------------------------
+# Operating system files
+# ---------------------------------------------------------------------------
+.DS_Store

@@ -375,7 +375,7 @@ def benchmark_best_model(prefix, tuned_cfg, seeds, data, emb_matrix, device, arg
     free_gpu_memory(device)
 
 
-def generate_section_5_1_outputs(results_dir, figures_dir="figures"):
+def generate_section_5_1_outputs(results_dir, figures_dir="results/apple_m5/figures"):
     """Generate Section 5.1 training convergence curves and parameter-efficiency summary."""
     res_path = Path(results_dir)
     fig_path = Path(figures_dir)
@@ -475,9 +475,9 @@ def parse_args():
     p.add_argument("--max_epochs", type=int, default=None)
     p.add_argument("--patience", type=int, default=5)
     p.add_argument("--device", default="auto")
-    p.add_argument("--results_dir", default="results")
-    p.add_argument("--checkpoint_dir", default="checkpoints")
-    p.add_argument("--figures_dir", default="figures")
+    p.add_argument("--results_dir", default="results/apple_m5")
+    p.add_argument("--checkpoint_dir", default="checkpoints_m5")
+    p.add_argument("--figures_dir", default="results/apple_m5/figures")
     p.add_argument("--run_search", action="store_true",
                    help="Run validation hyperparameter search before final multi-seed runs.")
     p.add_argument("--skip_benchmark", action="store_true")
