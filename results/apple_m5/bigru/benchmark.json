@@ -1,0 +1,17 @@
+{
+  "model_name": "bigru",
+  "device": "mps",
+  "total_params": 4097227,
+  "trainable_params": 177027,
+  "checkpoint_size_mb": 15.636,
+  "batch_1_mean_ms": 1.9991,
+  "batch_1_std_ms": 0.0451,
+  "batch_1_per_tweet_ms": 1.9991,
+  "batch_1_tweets_per_sec": 500.22,
+  "batch_1_peak_vram_mb": null,
+  "batch_32_mean_ms": 9.9112,
+  "batch_32_std_ms": 0.2675,
+  "batch_32_per_tweet_ms": 0.3097,
+  "batch_32_tweets_per_sec": 3228.67,
+  "batch_32_peak_vram_mb": null
+}

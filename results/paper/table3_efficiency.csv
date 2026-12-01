@@ -1,0 +1,8 @@
+model,device,total_params,trainable_params,checkpoint_size_mb,train_time_per_run_s,train_time_5_runs_min,test_scoring_time_s,latency_bs1_ms,latency_bs32_ms,throughput_bs1_tweets_per_s,throughput_bs32_tweets_per_s
+TF-IDF + LR,CPU (scikit-learn),–,–,–,4.6,–,0.19,–,–,–,–
+CNN,Apple M5 GPU (PyTorch MPS backend),"4,483,403","4,483,403",17.1,65.2 ± 13.9,5.4,0.64 ± 0.01,0.55 ± 0.05,1.63 ± 0.08,"1,806","19,607"
+Uni-LSTM,Apple M5 GPU (PyTorch MPS backend),"4,221,643","4,221,643",16.1,142.7 ± 24.8,11.9,1.24 ± 0.01,1.43 ± 0.06,5.38 ± 0.05,701,"5,943"
+Bi-LSTM,Apple M5 GPU (PyTorch MPS backend),"6,436,683","6,436,683",24.6,386.9 ± 23.4,32.2,2.80 ± 0.05,2.76 ± 0.09,12.45 ± 0.45,362,"2,571"
+Uni-GRU,Apple M5 GPU (PyTorch MPS backend),"4,146,379","4,146,379",15.8,114.9 ± 9.3,9.6,1.19 ± 0.01,1.39 ± 0.05,5.29 ± 0.07,717,"6,052"
+Bi-GRU,Apple M5 GPU (PyTorch MPS backend),"4,097,227","177,027",15.6,493.6 ± 30.6,41.1,2.11 ± 0.01,2.00 ± 0.05,9.91 ± 0.27,500,"3,229"
+BERTweet,Apple M5 GPU (PyTorch MPS backend),"134,902,275","134,902,275",514.6,1088.8 ± 10.4,90.7,32.13 ± 0.29,6.66 ± 0.29,86.84 ± 1.97,150,368

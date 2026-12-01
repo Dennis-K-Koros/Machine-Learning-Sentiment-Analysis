@@ -1,0 +1,82 @@
+{
+  "run_name": "bilstm_tuned_f1sel_s104",
+  "model_family": "bilstm",
+  "config_name": "tuned",
+  "select": "macro_f1",
+  "seed": 104,
+  "config": {
+    "freeze_emb": false,
+    "hidden_dim": 256,
+    "num_layers": 2,
+    "dropout": 0.5,
+    "emb_dropout": 0.0,
+    "lr": 0.002,
+    "weight_decay": 0.0,
+    "batch_size": 32,
+    "rnn_type": "lstm",
+    "bidirectional": true
+  },
+  "max_epochs": 15,
+  "patience": 5,
+  "use_class_weights": true,
+  "best_val_macro_recall": 0.6935671571747521,
+  "best_val_macro_f1": 0.6740836331815391,
+  "best_epoch": 1,
+  "epochs_run": 7,
+  "train_time_sec": 379.6878424168099,
+  "test_eval_time_sec": 2.764205416897312,
+  "sec_per_epoch": 54.24112034525855,
+  "device": "mps",
+  "torch_version": "2.15.0",
+  "n_train": 45615,
+  "n_val": 2000,
+  "n_test": 12284,
+  "max_len": 40,
+  "vocab_size": 19601,
+  "checkpoint": "checkpoints_m5/bilstm_tuned_f1sel_s104.pt",
+  "smoke": false,
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": 0.8041245443405688,
+      "val_macro_recall": 0.6749629297097651,
+      "val_macro_f1": 0.6291213449435329
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.609141616685132,
+      "val_macro_recall": 0.6935671571747521,
+      "val_macro_f1": 0.6740836331815391
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4574466716389926,
+      "val_macro_recall": 0.6831878271751689,
+      "val_macro_f1": 0.6689739483324888
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3215163455117393,
+      "val_macro_recall": 0.6837588103410889,
+      "val_macro_f1": 0.6612434039907295
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.2178262170441355,
+      "val_macro_recall": 0.6660510141522801,
+      "val_macro_f1": 0.6512787495521438
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.14907988813654394,
+      "val_macro_recall": 0.6436700313282592,
+      "val_macro_f1": 0.63908143839816
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.11223866950063528,
+      "val_macro_recall": 0.6407887119912435,
+      "val_macro_f1": 0.6309141264114474
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "model_name": "bilstm",
+  "device": "mps",
+  "total_params": 6436683,
+  "trainable_params": 6436683,
+  "checkpoint_size_mb": 24.561,
+  "batch_1_mean_ms": 2.7592,
+  "batch_1_std_ms": 0.0878,
+  "batch_1_per_tweet_ms": 2.7592,
+  "batch_1_tweets_per_sec": 362.43,
+  "batch_1_peak_vram_mb": null,
+  "batch_32_mean_ms": 12.4481,
+  "batch_32_std_ms": 0.4491,
+  "batch_32_per_tweet_ms": 0.389,
+  "batch_32_tweets_per_sec": 2570.68,
+  "batch_32_peak_vram_mb": null
+}

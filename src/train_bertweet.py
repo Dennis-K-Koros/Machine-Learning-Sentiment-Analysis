@@ -5,7 +5,7 @@ train_bertweet.py  -  Fine-tune BERTweet for three-class tweet sentiment
 Owner: Member C (BERTweet & Error Analysis), Group 14.
 
 This script follows the SAME experimental protocol Member A used for the CNN
-in CNN_Pipeline_Done.ipynb, so the models can be compared fairly:
+in CNN_Pipeline.ipynb, so the models can be compared fairly:
 
   * the official TweetEval sentiment splits (train 45,615 | validation 2,000 |
     test 12,284), loaded with the team's data_loader.py
@@ -124,8 +124,8 @@ def parse_args():
     # Where the data is and where to save results.
     parser.add_argument("--parquet_dir", default="dataset/sentiment",
                         help="Folder with the official TweetEval Parquet files.")
-    parser.add_argument("--results_dir", default="results_m5",
-                        help="Folder for metrics/predictions/logs (results_m5 = runs on the Apple M5).")
+    parser.add_argument("--results_dir", default="results/apple_m5",
+                        help="Folder for metrics/predictions/logs (results/apple_m5 = runs on the Apple M5).")
     parser.add_argument("--checkpoint_dir", default="checkpoints_m5",
                         help="Folder for model weights (large; kept out of Git).")
 
