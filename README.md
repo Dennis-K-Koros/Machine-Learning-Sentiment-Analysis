@@ -210,20 +210,3 @@ Neither step requires a GPU or model weights; both work directly from the commit
 
 The TF-IDF, CNN and LSTM/GRU experiments were first run on Google Colab with an NVIDIA GPU (the exact GPU model was not recorded); those results are kept in [`results/colab/`](results/colab/), and the hyper-parameter searches were performed there. The final runs were then repeated on the Apple M5 with the same code, configurations and seeds so that all models could be compared on one machine.
 
-- **Accuracy.** The five-seed mean macro-F1 of each model differs by at most 0.9 points between the two machines (for example Bi-GRU 0.630 on both, TF-IDF 0.585 against 0.586). Individual runs with the same seed differ by up to about 2 points, which is consistent with non-deterministic GPU kernels. On both machines the Bi-GRU is the strongest and TF-IDF the weakest of these models; the CNN, Uni-LSTM, Bi-LSTM and Uni-GRU lie within about one standard deviation of each other and change order.
-- **Speed.** The recurrent models trained about 1.7 to 2.6 times more slowly on the M5 GPU than on Colab, which we attribute to the absence of fused recurrent kernels comparable to cuDNN on the MPS backend. The CPU-bound TF-IDF baseline, in contrast, trained about seven times faster on the M5 (4.6 s against 32.4 s).
-
-## Limitations
-
-- Results cover a single benchmark (TweetEval sentiment, English tweets) whose test split has a different class distribution from its training split; conclusions may not transfer to other domains or label distributions.
-- The search budget was small and unequal: 8–10 random-search trials for the lightweight models, and only a two-value learning-rate check for BERTweet, so all models (BERTweet in particular) may be under-tuned.
-- Efficiency figures come from one Apple-silicon machine with the MPS backend; absolute times, and the relative cost of recurrent models, differ on NVIDIA GPUs, as the Colab cross-check shows.
-- Peak GPU memory is not reported, because `src/benchmark.py` records it only on NVIDIA (CUDA) GPUs.
-- Five seeds give a useful estimate of run-to-run variation, but differences of about one macro-F1 point between the lightweight models are not statistically conclusive.
-
-## References
-
-- Barbieri, F., Camacho-Collados, J., Espinosa Anke, L., & Neves, L. (2020). TweetEval: Unified benchmark and comparative evaluation for tweet classification. In *Findings of the Association for Computational Linguistics: EMNLP 2020* (pp. 1644–1650).
-- Nguyen, D. Q., Vu, T., & Nguyen, A. T. (2020). BERTweet: A pre-trained language model for English Tweets. In *Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations* (pp. 9–14).
-- Pennington, J., Socher, R., & Manning, C. D. (2014). GloVe: Global vectors for word representation. In *Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)* (pp. 1532–1543).
-- Rosenthal, S., Farra, N., & Nakov, P. (2017). SemEval-2017 Task 4: Sentiment analysis in Twitter. In *Proceedings of the 11th International Workshop on Semantic Evaluation (SemEval-2017)* (pp. 502–518).
