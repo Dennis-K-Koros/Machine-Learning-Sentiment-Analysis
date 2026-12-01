@@ -34,8 +34,8 @@ The .tex files are complete LaTeX tables in "booktabs" style (add
 
 HOW TO RUN (from the repository root)
 -------------------------------------
-    python src/analysis.py --results_dir outputs --out_dir outputs/analysis
-    python src/analysis.py --results_dir outputs --out_dir outputs/analysis \\
+    python src/analysis.py --results_dir outputs/paper_models --out_dir results/paper
+    python src/analysis.py --results_dir outputs/paper_models --out_dir results/paper \\
         --sample_n 100 --seed 42 --models cnn lstm gru bertweet
 
 Labels everywhere: 0 = negative, 1 = neutral, 2 = positive.
@@ -1296,10 +1296,10 @@ def run_analysis(results_dir: str, out_dir: str, sample_size: int = 100, seed: i
 def parse_args() -> argparse.Namespace:
     """Read the command-line options."""
     parser = argparse.ArgumentParser(description="Phase-3 tables, figures and error analysis for all models.")
-    parser.add_argument("--results_dir", type=str, default="outputs",
+    parser.add_argument("--results_dir", type=str, default="outputs/paper_models",
                         help="Folder with one sub-folder per model (metrics.json, benchmark.json, "
                              "test_predictions.csv).")
-    parser.add_argument("--out_dir", type=str, default="outputs/analysis",
+    parser.add_argument("--out_dir", type=str, default="results/paper",
                         help="Folder where all analysis outputs are written.")
     parser.add_argument("--sample_n", type=int, default=100,
                         help="Number of tweets in disagreements_sample.csv.")

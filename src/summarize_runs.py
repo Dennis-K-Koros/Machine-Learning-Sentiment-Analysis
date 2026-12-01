@@ -6,7 +6,7 @@ WHAT THIS SCRIPT DOES
 ---------------------
 It reads the saved results of many training runs (one folder per run) and
 builds ONE table that compares the models. The table has exactly the same
-format as Member A's results/final_table.csv (made in CNN_Pipeline_Done.ipynb,
+format as Member A's original CNN table (made in CNN_Pipeline.ipynb,
 cells 11-14), so every model family (CNN, BERTweet, ...) is reported the same
 way and the tables can be pasted side by side in the paper.
 
@@ -25,7 +25,7 @@ Every final run lives in its own folder inside --results_dir:
                       baseline_f1sel  default hyper-parameters, picked by val macro-F1
     seed    = the random seed of that run, e.g. 100
 
-Example: results/cnn_tuned_f1sel_s103/metrics.json
+Example: results/apple_m5/cnn_tuned_f1sel_s103/metrics.json
 
 A family does NOT need all four configs. The script looks at the folders that
 really exist and only makes columns for those (e.g. BERTweet may only have
@@ -56,23 +56,27 @@ followed by any single-run models given with --extra (e.g. TF-IDF + LR).
 
 HOW TO RUN (from the repository root)
 -------------------------------------
-    # Member A's original table (CNN + TF-IDF baseline):
-    python src/summarize_runs.py --results_dir results --family cnn=CNN \\
-        --extra "TF-IDF + LR (C picked on val)=results/tfidf_lr_gloveTok/metrics.json"
+    # The original Colab runs (CNN, LSTM/GRU, TF-IDF baseline):
+    python src/summarize_runs.py --results_dir results/colab --family cnn=CNN \\
+        --family unilstm=Uni-LSTM --family bilstm=Bi-LSTM \\
+        --family unigru=Uni-GRU --family bigru=Bi-GRU \\
+        --extra "TF-IDF + LR (C picked on val)=results/colab/tfidf_lr_gloveTok/metrics.json" \\
+        --out results/colab/final_table.csv --latex
 
     # Several families side by side, plus a LaTeX copy of the table:
-    python src/summarize_runs.py --results_dir results_m5 \\
-        --family cnn=CNN --family bertweet=BERTweet \\
-        --extra "TF-IDF + LR (C picked on val)=results/tfidf_lr_gloveTok/metrics.json" \\
-        --out results_m5/final_table.csv --latex
+    python src/summarize_runs.py --results_dir results/apple_m5 \\
+        --family cnn=CNN --family unilstm=Uni-LSTM --family bilstm=Bi-LSTM \\
+        --family unigru=Uni-GRU --family bigru=Bi-GRU --family bertweet=BERTweet \\
+        --extra "TF-IDF + LR (C picked on val)=results/apple_m5/tfidf_lr_gloveTok/metrics.json" \\
+        --out results/apple_m5/final_table.csv --latex
 
     # Also (re)build the per-run CSVs  <prefix>_final_runs.csv  and
     # <prefix>_final_runs_all.csv  inside --results_dir:
-    python src/summarize_runs.py --results_dir results --family cnn=CNN --write_runs_csv
+    python src/summarize_runs.py --results_dir results/apple_m5 --family cnn=CNN --write_runs_csv
 
 OPTIONS IN SHORT
 ----------------
-    --results_dir DIR          folder that holds the run folders (default: results)
+    --results_dir DIR          folder that holds the run folders (default: results/apple_m5)
     --family PREFIX=NAME       one model family; repeat for more; left-to-right order
     --extra "LABEL=PATH"       one single-run model (path to its metrics.json); repeatable
     --ensemble_config CONFIG   which config gets an ensemble column:
@@ -118,7 +122,7 @@ POS_NEG_ROW = "f1_pos_neg_avg"
 TABLE_ROWS = METRICS + [POS_NEG_ROW]
 
 # The order in which the configs appear as columns (left to right) inside one
-# family. This is the order Member A used in results/final_table.csv.
+# family. This is the order Member A used in results/colab/final_table.csv.
 CONFIG_ORDER = ["tuned_f1sel", "tuned", "baseline_f1sel", "baseline"]
 
 # The order of the configs in the per-run CSV files. This is the order Member
@@ -130,7 +134,7 @@ RUNS_CSV_ORDER = ["tuned", "baseline", "baseline_f1sel", "tuned_f1sel"]
 # go into <prefix>_final_runs.csv (the "all" file has every config).
 RECALL_SELECTED = ["tuned", "baseline"]
 
-# Columns of the per-run CSV files (same as results/cnn_final_runs_all.csv).
+# Columns of the per-run CSV files (same as results/colab/cnn_final_runs_all.csv).
 RUNS_CSV_COLUMNS = ["config", "seed", "val_macro_recall", "val_macro_f1"] + METRICS
 
 # The three probability columns written by eval_utils.run_evaluation.
@@ -515,8 +519,8 @@ def split_pair(text, option):
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Build the final comparison table (same format as results/final_table.csv).")
-    parser.add_argument("--results_dir", default="results",
+        description="Build the final comparison table (same format as Member A's original CNN table).")
+    parser.add_argument("--results_dir", default="results/apple_m5",
                         help="folder that holds the <prefix>_<config>_s<seed> run folders")
     parser.add_argument("--family", action="append", default=[], metavar="PREFIX=NAME",
                         help='model family, e.g. "cnn=CNN" or "bertweet=BERTweet" (repeatable)')
